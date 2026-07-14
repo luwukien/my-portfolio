@@ -1,9 +1,7 @@
 "use client"
 
 import { TerminalCard } from "@/components/bento/terminal-card"
-import { DitherCard } from "@/components/bento/dither-card"
-import { MetricsCard } from "@/components/bento/metrics-card"
-import { StatusCard } from "@/components/bento/status-card"
+import { FaceScannerCard } from "@/components/bento/face-scanner-card"
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 
@@ -83,70 +81,40 @@ export function FeatureGrid() {
         <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">002</span>
       </motion.div>
 
-      {/* 2x2 Bento Grid */}
+      {/* 2x1 Bento Grid */}
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
-        className="grid grid-cols-1 md:grid-cols-2 border-2 border-foreground"
+        className="grid grid-cols-1 md:grid-cols-2 border-2 border-foreground w-full"
       >
         {/* Terminal */}
         <motion.div
           custom={0}
           variants={cardVariants}
-          className="relative border-b-2 md:border-b-0 md:border-r-2 border-foreground min-h-[280px] group overflow-hidden"
+          className="relative border-b-2 md:border-b-0 md:border-r-2 border-foreground min-h-[480px] group overflow-hidden"
         >
           <TerminalCard />
           <ProjectHoverOverlay
-            title="PROJECT_01 // LLM_CHAT"
-            description="Fine-tuned Llama-3 model for domain-specific agentic chat with retrieval-augmented generation (RAG) and custom tool calling."
-            techStack={["Python", "PyTorch", "Transformers", "FastAPI", "LangChain"]}
-            link="https://github.com/luwukien"
+            title="PROJECT_01 // RAG_CHATBOT"
+            description="End-to-end Vietnamese RAG chatbot for CellphoneS with custom hybrid retrieval (Vector + BM25), RRF fusion, PhoRanker reranking, LLM planning, and automated retrieval & faithfulness evaluation."
+            techStack={["Python", "Playwright", "ChromaDB", "BM25 Search", "PhoRanker Rerank", "Groq LLM"]}
+            link="https://github.com/luwukien/chat-bot-rag-cellphoneS"
           />
         </motion.div>
 
-        {/* Dither */}
+        {/* Face Scanner */}
         <motion.div
           custom={1}
           variants={cardVariants}
-          className="relative border-b-2 md:border-b-0 border-foreground min-h-[280px] group overflow-hidden"
+          className="relative min-h-[480px] group overflow-hidden"
         >
-          <DitherCard />
+          <FaceScannerCard />
           <ProjectHoverOverlay
-            title="PROJECT_02 // CV_DETECT"
-            description="High-throughput object detection and segmentation pipeline utilizing YOLOv8 and TensorRT, optimized for edge inference."
-            techStack={["C++", "Python", "TensorRT", "OpenCV", "CUDA", "Docker"]}
-            link="https://github.com/luwukien"
-          />
-        </motion.div>
-
-        {/* Metrics */}
-        <motion.div
-          custom={2}
-          variants={cardVariants}
-          className="relative border-t-2 md:border-r-2 border-foreground min-h-[280px] group overflow-hidden"
-        >
-          <MetricsCard />
-          <ProjectHoverOverlay
-            title="PROJECT_03 // DIST_TRAIN"
-            description="High-performance training loop scaling framework using PyTorch FSDP, DeepSpeed, and NCCL communication backend."
-            techStack={["Python", "PyTorch", "DeepSpeed", "NCCL", "CUDA Profiles"]}
-            link="https://github.com/luwukien"
-          />
-        </motion.div>
-
-        {/* Status */}
-        <motion.div
-          custom={3}
-          variants={cardVariants}
-          className="relative border-t-2 border-foreground min-h-[280px] group overflow-hidden"
-        >
-          <StatusCard />
-          <ProjectHoverOverlay
-            title="PROJECT_04 // ORCHESTRATOR"
-            description="Microservices-based pipeline orchestrating multiple model deployments, featuring automated benchmarking, routing, and fallbacks."
-            techStack={["Python", "FastAPI", "Redis", "RabbitMQ", "Docker"]}
-            link="https://github.com/luwukien"
+            title="PROJECT_02 // FACE_GYM"
+            description="Real-time face recognition gym check-in system featuring a multithreaded webcam stream, 128D face encodings, and a preprocessing pipeline with perceptual hash deduplication and Laplace blur check."
+            techStack={["Python", "OpenCV", "dlib / face_rec", "Multithreading", "Pandas", "ImageHash"]}
+            link="https://github.com/luwukien/face-recognition-gym"
           />
         </motion.div>
       </motion.div>

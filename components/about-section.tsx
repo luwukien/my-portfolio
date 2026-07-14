@@ -144,7 +144,7 @@ export function AboutSection() {
           </div>
 
           <Image
-            src="/images/about-isometric.jpg"
+            src="/images/Luu Chi Kien - HE204365.jpg"
             alt="Isometric view of AI infrastructure with server racks and data pipelines"
             fill
             className="object-cover"
@@ -182,8 +182,8 @@ export function AboutSection() {
           </div>
 
           {/* Content body */}
-          <div className="flex-1 flex flex-col justify-between px-5 py-6 lg:py-8">
-            <div className="flex flex-col gap-6">
+          <div className="flex-1 flex flex-col justify-center px-6 py-8 lg:px-10 lg:py-12">
+            <div className="flex flex-col gap-8">
               <motion.h2
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -191,9 +191,7 @@ export function AboutSection() {
                 transition={{ duration: 0.5, delay: 0.2, ease }}
                 className="text-2xl lg:text-3xl font-mono font-bold tracking-tight uppercase text-balance"
               >
-                Engineering systems for
-                <br />
-                <span className="text-[#ea580c]">machine intelligence</span>
+                About me
               </motion.h2>
 
               <motion.div
@@ -201,38 +199,15 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
                 transition={{ delay: 0.3, duration: 0.5, ease }}
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-6"
               >
-                <p className="text-xs lg:text-sm font-mono text-muted-foreground leading-relaxed">
-                  I am a 2rd-year Software Engineering student specializing in AI at FPT University. I focus on bridging the gap between raw machine learning research and production-grade software. I build systems that are inspectable, scalable, and brutally fast.
+                <p className="text-sm lg:text-base font-mono text-muted-foreground leading-relaxed text-justify">
+                  Hello, I am Chi Kien Luu (luwukien) and a 3rd-year Software Engineering student specializing in AI at FPT University of Hanoi. My primary interests are in large language models (LLMs), AI Agents, and AI system architecture.
                 </p>
-                <p className="text-xs lg:text-sm font-mono text-muted-foreground leading-relaxed">
-                  My goal is to learn and contribute to distributed AI systems, large language model optimization, and edge inference architecture. I love diving deep into low-level runtime details and optimizing GPU workloads.
+                <p className="text-sm lg:text-base font-mono text-muted-foreground leading-relaxed text-justify">
+                  My goal is to research and build robust AI models that adapt to individual student needs, streamline grading workflows, and power interactive learning platforms. I love leveraging NLP and LLM technologies to bridge the gap between pedagogy and modern technology.
                 </p>
               </motion.div>
-
-              {/* Uptime line */}
-              <motion.div
-                initial={{ opacity: 0, scaleX: 0.8 }}
-                whileInView={{ opacity: 1, scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.5, ease }}
-                style={{ transformOrigin: "left" }}
-                className="flex items-center gap-3 py-3 border-t-2 border-b-2 border-foreground"
-              >
-                <span className="h-1.5 w-1.5 bg-[#ea580c]" />
-                <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground font-mono">
-                  ACADEMIC_DURATION:
-                </span>
-                <UptimeCounter />
-              </motion.div>
-            </div>
-
-            {/* Stats grid */}
-            <div className="grid grid-cols-2 gap-0 mt-6">
-              {STATS.map((stat, i) => (
-                <StatBlock key={stat.label} {...stat} index={i} />
-              ))}
             </div>
           </div>
         </motion.div>

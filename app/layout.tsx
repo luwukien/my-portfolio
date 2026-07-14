@@ -3,6 +3,8 @@ import { JetBrains_Mono } from 'next/font/google'
 import { GeistPixelGrid } from 'geist/font/pixel'
 import { ThemeProvider } from '@/components/theme-provider'
 
+import { Toaster } from '@/components/ui/toaster'
+
 import './globals.css'
 
 const jetbrainsMono = JetBrains_Mono({
@@ -77,6 +79,7 @@ export default function RootLayout({
       <body className="font-mono antialiased">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

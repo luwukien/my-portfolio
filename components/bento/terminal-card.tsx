@@ -3,21 +3,19 @@
 import { useEffect, useState } from "react"
 
 const LOG_LINES = [
-  "> finger luwukien",
-  "Login: luwukien           Name: Chi Kien Luu",
-  "Directory: /home/luwukien Shell: /bin/zsh",
-  "Status: AI Engineering Intern",
-  "Education: 2rd-year SE student @ FPT University",
-  "> cat skills.txt",
-  "Languages: Python, C++, TypeScript, SQL",
-  "Frameworks: PyTorch, TensorFlow, Next.js, FastAPI",
-  "Fields: LLMs, NLP, CV, Model Optimization",
-  "> python -c 'import torch; print(torch.cuda.is_available())'",
-  "True (GPU: NVIDIA RTX 40-Series)",
-  "> npm run dev --project=portfolio",
-  "ready - started server on 0.0.0.0:3000",
-  "status: active & open to internship roles",
-  "> --------- QUERY COMPLETE ---------",
+  "> python query_rag.py --query 'iphone 15 pro max price'",
+  "INFO: Initializing CellphoneS RAG Pipeline...",
+  "DB: Connecting to ChromaDB vector store...",
+  "EMBEDDING: Generating query embeddings...",
+  "RETRIEVER: Searching database for context...",
+  "RETRIEVER: Found 3 relevant document chunks:",
+  "  - Doc 89: iPhone 15 Pro Max 256GB - 29.990.000đ",
+  "  - Doc 45: Smember discount: -1.000.000đ",
+  "GENERATOR: Feeding contexts to Groq API...",
+  "GROQ: Initiating inference (Llama-3-8b-8192)...",
+  "> CellphoneS currently offers the iPhone 15 Pro Max 256GB for 29,990,000 VND. Smembers get an extra 1,000,000 VND discount.",
+  "STATUS: Query resolved via Groq (latency: 0.25s)",
+  "> --------------------------------------------------",
 ]
 
 export function TerminalCard() {

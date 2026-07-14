@@ -3,11 +3,14 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
 import { ArrowRight, Mail, Phone, MapPin, Facebook, Github } from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 export function ContactSection() {
+  const { toast } = useToast()
   const [formData, setFormData] = useState({ name: "", email: "", message: "" })
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -18,14 +21,48 @@ export function ContactSection() {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (formData.name && formData.email && formData.message) {
-      setSubmitted(true)
-      setTimeout(() => {
-        setSubmitted(false)
+    if (!formData.name || !formData.email || !formData.message) return
+
+    setIsSubmitting(true)
+    try {
+      const response = await fetch("/api/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const result = await response.json()
+
+      if (response.ok) {
+        setSubmitted(true)
+        toast({
+          title: "Message Sent Successfully!",
+          description: "Thank you! I will get back to you as soon as possible.",
+        })
         setFormData({ name: "", email: "", message: "" })
-      }, 3000)
+        setTimeout(() => {
+          setSubmitted(false)
+        }, 3000)
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Error Sending Message",
+          description: result.error || "Something went wrong. Please try again.",
+        })
+      }
+    } catch (error) {
+      console.error(error)
+      toast({
+        variant: "destructive",
+        title: "Error Sending Message",
+        description: "A network error occurred. Please try again later.",
+      })
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -150,7 +187,7 @@ export function ContactSection() {
 {`{
   "name": "Chi Kien Luu",
   "alias": "luwukien",
-  "school": "FPT University (Year 2)",
+  "school": "FPT University (Year 3)",
   "role": "AI Engineering Intern",
   "motto": "Hard work beats talent"
 }`}
@@ -180,10 +217,11 @@ export function ContactSection() {
                 id="name"
                 type="text"
                 required
+                disabled={isSubmitting}
                 placeholder="Your full name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full border-2 border-foreground bg-background px-4 py-2.5 text-xs text-foreground focus:outline-none focus:border-[#ea580c] transition-colors placeholder:text-muted-foreground/50"
+                className="w-full border-2 border-foreground bg-background px-4 py-2.5 text-xs text-foreground focus:outline-none focus:border-[#ea580c] transition-colors placeholder:text-muted-foreground/50 disabled:opacity-60 disabled:cursor-not-allowed"
               />
             </div>
 
@@ -195,10 +233,11 @@ export function ContactSection() {
                 id="email"
                 type="email"
                 required
+                disabled={isSubmitting}
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full border-2 border-foreground bg-background px-4 py-2.5 text-xs text-foreground focus:outline-none focus:border-[#ea580c] transition-colors placeholder:text-muted-foreground/50"
+                className="w-full border-2 border-foreground bg-background px-4 py-2.5 text-xs text-foreground focus:outline-none focus:border-[#ea580c] transition-colors placeholder:text-muted-foreground/50 disabled:opacity-60 disabled:cursor-not-allowed"
               />
             </div>
 
@@ -210,25 +249,31 @@ export function ContactSection() {
                 id="message"
                 required
                 rows={5}
+                disabled={isSubmitting}
                 placeholder="Write your message here..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full border-2 border-foreground bg-background px-4 py-2.5 text-xs text-foreground focus:outline-none focus:border-[#ea580c] transition-colors resize-none placeholder:text-muted-foreground/50"
+                className="w-full border-2 border-foreground bg-background px-4 py-2.5 text-xs text-foreground focus:outline-none focus:border-[#ea580c] transition-colors resize-none placeholder:text-muted-foreground/50 disabled:opacity-60 disabled:cursor-not-allowed"
               />
             </div>
 
             <div className="pt-2">
               <motion.button
                 type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="group flex items-center justify-center gap-0 text-xs font-mono tracking-wider uppercase bg-foreground text-background w-full sm:w-auto"
+                disabled={isSubmitting}
+                whileHover={isSubmitting ? {} : { scale: 1.02 }}
+                whileTap={isSubmitting ? {} : { scale: 0.98 }}
+                className="group flex items-center justify-center gap-0 text-xs font-mono tracking-wider uppercase bg-foreground text-background w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <span className="flex items-center justify-center w-10 h-10 bg-[#ea580c]">
-                  <ArrowRight size={16} strokeWidth={2} className="text-background" />
+                  {isSubmitting ? (
+                    <span className="h-4 w-4 border-2 border-background border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <ArrowRight size={16} strokeWidth={2} className="text-background" />
+                  )}
                 </span>
                 <span className="px-6 py-2.5">
-                  {submitted ? "Message Sent!" : "Send Message"}
+                  {isSubmitting ? "Sending..." : submitted ? "Message Sent!" : "Send Message"}
                 </span>
               </motion.button>
             </div>

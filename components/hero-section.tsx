@@ -32,8 +32,8 @@ function PixelMascot() {
       </g>
       
       {/* Eyes (> < shape) */}
-      <path d="M30 42 L38 46 L30 50" stroke="black" strokeWidth="2.5" strokeLinecap="miter" fill="none" strokeLinejoin="miter" />
-      <path d="M70 42 L62 46 L70 50" stroke="black" strokeWidth="2.5" strokeLinecap="miter" fill="none" strokeLinejoin="miter" />
+      <path d="M30 42 L38 46 L30 50" stroke="black" strokeWidth="2.5" strokeLinecap="butt" fill="none" strokeLinejoin="miter" />
+      <path d="M70 42 L62 46 L70 50" stroke="black" strokeWidth="2.5" strokeLinecap="butt" fill="none" strokeLinejoin="miter" />
     </svg>
   )
 }

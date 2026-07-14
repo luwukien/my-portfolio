@@ -5,18 +5,18 @@ import { motion } from "framer-motion"
 const ease = [0.22, 1, 0.36, 1] as const
 
 const PARTNERS = [
-  "PYTORCH",
-  "TENSORFLOW",
   "PYTHON",
-  "CUDA",
-  "HUGGING FACE",
+  "PLAYWRIGHT",
+  "CHROMADB",
+  "OPENCV",
+  "DLIB",
+  "PHORANKER",
+  "GROQ API",
   "TRANSFORMERS",
-  "LANGCHAIN",
-  "FASTAPI",
-  "DOCKER",
-  "JAX",
-  "TENSORRT",
-  "SCIKIT-LEARN",
+  "BM25 SEARCH",
+  "IMAGEHASH",
+  "PANDAS",
+  "PYTORCH",
 ]
 
 function LogoBlock({ name, glitch }: { name: string; glitch: boolean }) {
