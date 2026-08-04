@@ -87,7 +87,7 @@ export function ContactSection() {
         </span>
         <div className="flex-1 border-t border-border" />
         <BlinkDot />
-        <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground font-mono">003</span>
+        <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground font-mono">004</span>
       </motion.div>
 
       {/* Main split grid */}

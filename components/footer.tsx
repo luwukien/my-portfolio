@@ -26,6 +26,7 @@ export function Footer() {
           {[
             { name: "GitHub", href: "https://github.com/luwukien" },
             { name: "LinkedIn", href: "https://www.linkedin.com/in/chikienluu/" },
+            { name: "Resume", href: "/resume/Chi-Kien-Luu-Resume.pdf" },
           ].map((link, i) => (
             <motion.a
               key={link.name}

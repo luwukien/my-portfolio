@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
 import { AboutSection } from "@/components/about-section"
 import { FeatureGrid } from "@/components/feature-grid"
+import { ResumeSection } from "@/components/resume-section"
 import { ContactSection } from "@/components/contact-section"
 import { GlitchMarquee } from "@/components/glitch-marquee"
 import { Footer } from "@/components/footer"
@@ -14,6 +15,7 @@ export default function Page() {
         <HeroSection />
         <AboutSection />
         <FeatureGrid />
+        <ResumeSection />
         <ContactSection />
         <GlitchMarquee />
       </main>
