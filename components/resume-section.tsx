@@ -45,8 +45,8 @@ export function ResumeSection() {
               Curriculum Vitae
             </h2>
             <p className="text-xs font-mono text-muted-foreground leading-relaxed mt-3 max-w-md">
-              Full resume covering AI coursework, engineering projects, and Python
-              development experience. PDF format — ready to download.
+              AI and Computer Vision internship CV covering my Tinasoft RAG
+              experience, face recognition project, and technical skills.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export function ResumeSection() {
             {[
               { key: "FILE", value: RESUME_FILENAME },
               { key: "FORMAT", value: "PDF" },
-              { key: "UPDATED", value: "2026" },
+              { key: "UPDATED", value: "OCT 2026" },
             ].map((row) => (
               <div
                 key={row.key}
@@ -88,7 +88,7 @@ export function ResumeSection() {
                 Chi Kien Luu — Resume
               </p>
               <p className="text-xs font-mono text-background/70 mt-2 leading-relaxed max-w-sm">
-                AI Engineering &amp; Python Software Development
+                AI Engineering &amp; Computer Vision Internship
               </p>
             </div>
           </div>
