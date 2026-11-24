@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import Image from "next/image"
+import { InteractivePet } from "@/components/interactive-pet"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -104,7 +105,8 @@ function StatBlock({ label, value, index }: { label: string; value: string; inde
 /* ── main about section ── */
 export function AboutSection() {
   return (
-    <section id="about" className="w-full px-6 py-20 lg:px-12">
+    <section id="about" className="relative w-full px-6 py-20 lg:px-12 overflow-hidden">
+      <InteractivePet />
       {/* Section label */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}

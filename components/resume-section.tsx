@@ -45,8 +45,8 @@ export function ResumeSection() {
               Curriculum Vitae
             </h2>
             <p className="text-xs font-mono text-muted-foreground leading-relaxed mt-3 max-w-md">
-              AI and Computer Vision internship CV covering my Tinasoft RAG
-              experience, face recognition project, and technical skills.
+              AI Engineering internship CV covering my Tinasoft RAG experience,
+              computer vision projects, and technical skills.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export function ResumeSection() {
             {[
               { key: "FILE", value: RESUME_FILENAME },
               { key: "FORMAT", value: "PDF" },
-              { key: "UPDATED", value: "OCT 2026" },
+              { key: "UPDATED", value: "NOV 2026" },
             ].map((row) => (
               <div
                 key={row.key}
