@@ -146,10 +146,10 @@ export function AboutSection() {
           </div>
 
           <Image
-            src="/images/Luu Chi Kien - HE204365.jpg"
-            alt="Isometric view of AI infrastructure with server racks and data pipelines"
+            src="/images/avatar.jpg"
+            alt="Chi Kien Luu"
             fill
-            className="object-cover"
+            className="object-cover object-[50%_20%]"
             sizes="(max-width: 1024px) 100vw, 50vw"
             priority
           />
@@ -204,10 +204,10 @@ export function AboutSection() {
                 className="flex flex-col gap-6"
               >
                 <p className="text-sm lg:text-base font-mono text-muted-foreground leading-relaxed text-justify">
-                  Hello, I am Chi Kien Luu (luwukien) and a 3rd-year Software Engineering student specializing in AI at FPT University of Hanoi. My primary interests are in large language models (LLMs), AI Agents, and AI system architecture.
+                  Hi, I&apos;m Chi Kien Luu (luwukien) — an AI Automation Engineer based in Hanoi (UTC+7). I build n8n workflows, RAG assistants with verifiable citations, MCP tool integrations, and Python/FastAPI backends that remove repetitive manual work and make company knowledge searchable.
                 </p>
                 <p className="text-sm lg:text-base font-mono text-muted-foreground leading-relaxed text-justify">
-                  My goal is to research and build robust AI models that adapt to individual student needs, streamline grading workflows, and power interactive learning platforms. I love leveraging NLP and LLM technologies to bridge the gap between pedagogy and modern technology.
+                  I focus on practical, tested solutions — from hybrid search and retrieval evaluation to Playwright data extraction and workflow automation. I won&apos;t recommend an AI agent when a simple automation does the job.
                 </p>
               </motion.div>
             </div>
