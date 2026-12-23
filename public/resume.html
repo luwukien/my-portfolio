@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luu Chi Kien | AI Engineer Intern Resume</title>
+<meta name="description" content="Resume of Luu Chi Kien, AI Engineering intern and Software Engineering student at FPT University.">
+<link rel="canonical" href="https://www.luwukien.tech/resume.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px; background: #f2f1ea; color: #111;
+    font: 16px/1.45 "Latin Modern Roman", "CMU Serif", Cambria, Georgia, "Times New Roman", serif;
+  }
+  a { color: #0000d6; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; }
+  .bar { max-width: 850px; margin: 0 auto 16px; display: flex; justify-content: space-between; gap: 16px; }
+  .bar a { color: #111; padding: 6px 0; }
+  main { max-width: 850px; margin: 0 auto; padding: 40px 48px; background: #fff; border: 1px solid #c4c2b8; }
+  header { text-align: center; }
+  h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.15; letter-spacing: .03em; }
+  .contact { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; }
+  h2 { margin: 26px 0 12px; padding-bottom: 4px; border-bottom: 1px solid #111; font-size: 17px; letter-spacing: .03em; }
+  h3 { margin: 0; font-size: 16px; }
+  h3 a { font-weight: 400; }
+  p { margin: 0; }
+  section > :not(h2) { margin-left: 20px; }
+  article + article { margin-top: 14px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+  article ul { margin: 6px 0 0; padding-left: 18px; }
+  article li { margin-bottom: 3px; }
+  @media (max-width: 600px) {
+    main { padding: 28px 20px; }
+    h1 { font-size: 28px; }
+    section > :not(h2) { margin-left: 0; }
+  }
+  @media print {
+    @page { margin: 12mm; }
+    body { padding: 0; background: #fff; font-size: 10.5pt; line-height: 1.3; }
+    .bar { display: none; }
+    main { max-width: none; padding: 0; border: 0; }
+    h2 { margin: 14px 0 6px; font-size: 11.5pt; }
+    h3 { font-size: 10.5pt; }
+    li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Resume">
+  <a href="/">luwukien.tech</a>
+  <a href="/resume/Chi-Kien-Luu-Resume.pdf" download>Download PDF</a>
+</nav>
+<main>
+  <header>
+    <h1>LUU CHI KIEN</h1>
+    <ul class="contact">
+      <li>Hanoi, Vietnam</li>
+      <li><a href="tel:+84814069335">(+84) 814-069-335</a></li>
+      <li><a href="mailto:luukien2910@gmail.com">luukien2910@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/chikienluu">LinkedIn</a></li>
+      <li><a href="https://github.com/luwukien">GitHub</a></li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>EDUCATION</h2>
+    <div>
+      <div class="row"><h3>FPT University</h3><span>Hanoi, Vietnam</span></div>
+      <div class="row"><span>Bachelor’s Program in Software Engineering</span><em>Sep 2024 – Present</em></div>
+      <div class="row"><span>GPA: <strong>3.2/4.0</strong></span><span>Expected Graduation: Mar 2028</span></div>
+      <p><strong>Certifications:</strong> Machine Learning Specialization, Deep Learning Specialization, AI For Everyone.</p>
+      <p><strong>Scholarship:</strong> 50% tuition scholarship for the full program.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>SKILLS</h2>
+    <p><strong>ML:</strong> Python, PyTorch, Hugging Face</p>
+    <p><strong>Retrieval:</strong> RAG, BM25, Dense Retrieval, Reranking, FAISS</p>
+    <p><strong>Backend &amp; Databases:</strong> FastAPI, SQL, PostgreSQL, SQL Server, ChromaDB</p>
+    <p><strong>Tools:</strong> Git/GitHub, GitHub Actions (CI), Linux</p>
+  </section>
+
+  <section>
+    <h2>WORK EXPERIENCE</h2>
+    <article>
+      <div class="row"><h3>Tinasoft Vietnam JSC</h3><em>May 2026 – Aug 2026</em></div>
+      <p><em>AI Engineering Intern</em></p>
+      <h3>E-commerce RAG Question Answering System | <a href="https://github.com/luwukien/chat-bot-rag-cellphoneS">GitHub</a></h3>
+      <p><em>Python, Playwright, FastAPI, ChromaDB, SentenceTransformers, BM25, PhoRanker, Groq API</em></p>
+      <ul>
+        <li>Built an end-to-end Vietnamese RAG chatbot to answer customer questions about CellphoneS products, FAQs, and store policies.</li>
+        <li>Created a data pipeline with Playwright and context-aware chunking, preserving policy tables and indexing product and policy documents in ChromaDB.</li>
+        <li>Handled noisy and multi-part Vietnamese queries through normalization, decomposition, and product filtering; implemented hybrid retrieval with vector search, BM25, and PhoRanker reranking.</li>
+        <li>Evaluated retrieval on a golden dataset, achieving <strong>94.44% Hit Rate@3</strong> and <strong>0.9088 NDCG@3</strong>; built an LLM-as-a-judge pipeline to assess answer faithfulness and a FastAPI-based chat interface with source attribution.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>PERSONAL PROJECTS</h2>
+    <article>
+      <div class="row"><h3>Potentially Dangerous Person Detection | <a href="https://github.com/luwukien/dangerous-person-detection">GitHub</a> | <a href="https://huggingface.co/spaces/luwukien/dangerous-person-detetion">Demo</a></h3><em>Sep – Nov 2026</em></div>
+      <p><em>Python, YOLO11, Roboflow, OpenCV, Gradio, Hugging Face Spaces</em></p>
+      <ul>
+        <li>Built a two-class person detection system to identify people visibly carrying guns or knives; prepared a dataset of <strong>3,639 images</strong> with <strong>11,822 labeled person instances</strong> from four Roboflow datasets.</li>
+        <li>Fine-tuned and compared YOLO11n/s/m/l across detection performance, inference latency, and model size; selected YOLO11s, achieving <strong>93.3% mAP@0.5</strong> and <strong>81.1% mAP@0.5:0.95</strong> on the test set.</li>
+        <li>Developed image and video inference pipelines and deployed a Gradio demo on Hugging Face Spaces, enabling users to upload videos and download annotated results.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="row"><h3>Gym Check-in System using Face Recognition | <a href="https://github.com/luwukien/face-recognition-gym">GitHub</a></h3><em>Sep – Oct 2025</em></div>
+      <p><em>Python, OpenCV, dlib</em></p>
+      <ul>
+        <li>Built a real-time face recognition system for gym member check-in, matching webcam faces against stored 128-dimensional embeddings using Euclidean distance.</li>
+        <li>Automated member photo preprocessing with perceptual hashing and quality checks to filter duplicate, blurry, and invalid single-face images before encoding.</li>
+        <li>Separated webcam capture from face recognition using multithreading to keep the video stream responsive while processing frames.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>ADDITIONAL INFORMATION</h2>
+    <p><strong>Languages:</strong> Vietnamese (Native), English (Intermediate).</p>
+    <p><strong>Activities:</strong> CodeFest 2025 Organizing Committee, JS Club; supported technical setup and event operations.</p>
+  </section>
+</main>
+</body>
+</html>
