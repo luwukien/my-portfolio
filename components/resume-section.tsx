@@ -1,11 +1,12 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Download, FileText, ArrowRight } from "lucide-react"
+import { Download, FileText, ArrowRight, ExternalLink } from "lucide-react"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 const RESUME_HREF = "/resume/Chi-Kien-Luu-Resume.pdf"
+const RESUME_WEB_URL = "https://www.luwukien.tech/resume.html"
 const RESUME_FILENAME = "Chi-Kien-Luu-Resume.pdf"
 
 function BlinkDot() {
@@ -45,7 +46,7 @@ export function ResumeSection() {
               Curriculum Vitae
             </h2>
             <p className="text-xs font-mono text-muted-foreground leading-relaxed mt-3 max-w-md">
-              AI Engineering internship CV covering my Tinasoft RAG experience,
+              AI Engineering CV covering my Tinasoft RAG experience,
               computer vision projects, and technical skills.
             </p>
           </div>
@@ -88,30 +89,53 @@ export function ResumeSection() {
                 Chi Kien Luu — Resume
               </p>
               <p className="text-xs font-mono text-background/70 mt-2 leading-relaxed max-w-sm">
-                AI Engineering &amp; Computer Vision Internship
+                AI Engineer &amp; Forward Deployed Engineer
               </p>
             </div>
           </div>
 
-          <motion.a
-            href={RESUME_HREF}
-            download={RESUME_FILENAME}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="group flex items-center gap-0 text-xs font-mono tracking-wider uppercase bg-background text-foreground w-full sm:w-auto self-start"
-          >
-            <span className="flex items-center justify-center w-10 h-10 bg-[#ea580c]">
-              <Download size={16} strokeWidth={2} className="text-background" />
-            </span>
-            <span className="px-6 py-2.5 flex items-center gap-2">
-              Download Resume
-              <ArrowRight
-                size={14}
-                strokeWidth={2}
-                className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
-              />
-            </span>
-          </motion.a>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+            <motion.a
+              href={RESUME_WEB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="group flex items-center gap-0 text-xs font-mono tracking-wider uppercase bg-background text-foreground w-full sm:w-auto self-start"
+            >
+              <span className="flex items-center justify-center w-10 h-10 bg-[#ea580c]">
+                <ExternalLink size={16} strokeWidth={2} className="text-background" />
+              </span>
+              <span className="px-6 py-2.5 flex items-center gap-2">
+                View Online
+                <ArrowRight
+                  size={14}
+                  strokeWidth={2}
+                  className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+                />
+              </span>
+            </motion.a>
+
+            <motion.a
+              href={RESUME_HREF}
+              download={RESUME_FILENAME}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="group flex items-center gap-0 text-xs font-mono tracking-wider uppercase bg-background text-foreground w-full sm:w-auto self-start"
+            >
+              <span className="flex items-center justify-center w-10 h-10 bg-[#ea580c]">
+                <Download size={16} strokeWidth={2} className="text-background" />
+              </span>
+              <span className="px-6 py-2.5 flex items-center gap-2">
+                Download Resume
+                <ArrowRight
+                  size={14}
+                  strokeWidth={2}
+                  className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+                />
+              </span>
+            </motion.a>
+          </div>
         </motion.div>
       </div>
     </section>
