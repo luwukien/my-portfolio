@@ -45,6 +45,7 @@ const config: Config = {
 
       },
       fontFamily: {
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
         mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
         pixel: ['var(--font-geist-pixel-grid)', 'monospace'],
       },
